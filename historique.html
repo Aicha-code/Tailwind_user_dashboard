@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historique</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Flowbite -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.css" rel="stylesheet" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-50">
+    <div class="flex max-h-screen overflow-hidden ">
+        <!-- Sidebar -->
+<nav id="sidebar" 
+     class="w-64 bg-white shadow-lg border-r border-gray-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out fixed lg:relative z-40 h-full flex flex-col">
+
+    <!-- Header -->
+    <div class="p-6 border-b border-gray-200">
+        <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 gradient-primary rounded-lg flex items-center justify-center">
+                <span class="text-white font-semibold text-sm">D</span>
+            </div>
+            <div>
+                <h1 class="font-semibold text-gray-900">Dashboard</h1>
+                <p class="text-xs text-gray-500">Espace personnel</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="flex-1 p-4 space-y-1">
+        <a href="index.html" style="text-decoration: none;">
+        <button class="sidebar-item w-full text-left flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors duration-200" data-section="home">
+            <i data-lucide="home" class="w-5 h-5 mr-3"></i>
+            <span>Accueil</span>
+        </button></a>
+        <a href="nouvelle_demande.html" style="text-decoration: none;">
+        <button  class="sidebar-item w-full text-left flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors duration-200" data-section="new-request">
+            <i data-lucide="plus" class="w-5 h-5 mr-3"></i>
+            <span>Nouvelle demande</span>
+        </button></a>
+        <a href="demandes_en_cours.html" style="text-decoration: none;">
+        <button class="sidebar-item w-full text-left flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors duration-200" data-section="ongoing">
+            <i data-lucide="clock" class="w-5 h-5 mr-3"></i>
+            <span>Demandes en cours</span>
+        </button></a>
+        <a href="historique.html" style="text-decoration: none;">
+        <button class="sidebar-item active w-full text-left flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors duration-200" data-section="history">
+            <i data-lucide="history" class="w-5 h-5 mr-3"></i>
+            <span>Historique</span>
+        </button></a>
+        <a href="profile.html" style="text-decoration: none;">
+        <button class="sidebar-item w-full text-left flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors duration-200" data-section="profile">
+            <i data-lucide="user" class="w-5 h-5 mr-3"></i>
+            <span>Profil</span>
+        </button></a>
+        <a href="abonnement.html" style="text-decoration: none;">
+        <button class="sidebar-item w-full text-left flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors duration-200" data-section="subscription">
+            <i data-lucide="credit-card" class="w-5 h-5 mr-3"></i>
+            <span>Abonnement</span>
+        </button></a>
+        <a href="login.html" style="text-decoration: none;">
+        <button class="sidebar-item w-full text-left flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors duration-200">
+            <i data-lucide="log-out" class="w-5 h-5 mr-3"></i>
+            Déconnexion
+        </button></a>
+    </div>
+
+    <!-- User section at the bottom -->
+    <div class="p-4 border-t border-gray-200 mt-auto">
+        <div class="flex items-center space-x-3 mb-3">
+            <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                <span class="text-sm font-medium text-gray-600">JD</span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium text-gray-900 truncate">user Example</p>
+                <p class="text-xs text-gray-500">user@example.com</p>
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+        <!-- Overlay for mobile -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-30 lg:hidden hidden"></div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col lg:ml-0">
+            <!-- Mobile Header -->
+            <header class="lg:hidden bg-white shadow-sm border-b border-gray-200 p-4">
+                <div class="flex items-center justify-between">
+                    <button id="mobile-menu-button" class="p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                    <h1 class="text-lg font-semibold text-gray-900">Dashboard</h1>
+                    <div class="w-8"></div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <main class="flex-1 p-6 overflow-auto">
+                <div id="content-area">
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between">
+                            <h1 class="text-2xl font-bold text-gray-900">Historique des demandes</h1>
+                            <div id="date-time" class="text-sm text-gray-500"></div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow overflow-hidden">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Titre</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date création</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date fermeture</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#2023-098</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Correction bug affichage</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Bug report</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Terminée</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">15/09/2025</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">18/09/2025</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#2023-097</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Mise à jour sécurite</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Support technique</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Terminée</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">10/09/2025</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">15/09/2025</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Flowbite JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

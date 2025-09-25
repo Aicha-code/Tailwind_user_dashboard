@@ -1,0 +1,52 @@
+:root {
+            /* Logo-Based Green Palette */
+            --primary-green: rgb(0, 91, 47);        /* vert foncé profond */
+            --secondary-green: rgb(1, 192, 99);     /* vert clair vif */
+            --dark-green: rgb(0, 85, 44);           /* vert très sombre */
+            --forest-green: rgb(0, 104, 53);        /* vert forêt */
+            --bright-green: rgb(0, 135, 69);        /* vert plus lumineux */
+            --black-green: rgb(1, 40, 21);          /* vert-noir */
+            --medium-green: rgb(0, 96, 50);         /* vert moyen sombre */
+        }
+
+        .bg-primary-green { background-color: var(--primary-green); }
+        .bg-secondary-green { background-color: var(--secondary-green); }
+        .bg-dark-green { background-color: var(--dark-green); }
+        .bg-forest-green { background-color: var(--forest-green); }
+        .bg-bright-green { background-color: var(--bright-green); }
+        .bg-black-green { background-color: var(--black-green); }
+        .bg-medium-green { background-color: var(--medium-green); }
+
+        .text-primary-green { color: var(--primary-green); }
+        .text-secondary-green { color: var(--secondary-green); }
+        .text-dark-green { color: var(--dark-green); }
+        .text-forest-green { color: var(--forest-green); }
+        .text-bright-green { color: var(--bright-green); }
+        .text-black-green { color: var(--black-green); }
+        .text-medium-green { color: var(--medium-green); }
+
+        .border-primary-green { border-color: var(--primary-green); }
+        .border-secondary-green { border-color: var(--secondary-green); }
+
+        .sidebar-item.active {
+            background: linear-gradient(90deg, var(--secondary-green), transparent);
+            border-right: 3px solid var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        .sidebar-item:hover {
+            background-color: rgba(1, 192, 99, 0.1);
+            color: var(--primary-green);
+        }
+
+        .gradient-primary {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+        }
+
+        .gradient-card {
+            background: linear-gradient(135deg, #ffffff, rgba(1, 192, 99, 0.05));
+        }
+        .overflow-hidden {
+            overflow: hidden;
+            height: 100vh;
+        }

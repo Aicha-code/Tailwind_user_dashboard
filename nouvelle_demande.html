@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nouvelle_demande</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Flowbite -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.css" rel="stylesheet" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-50">
+    <div class="flex max-h-screen overflow-hidden ">
+        <!-- Sidebar -->
+<nav id="sidebar" 
+     class="w-64 bg-white shadow-lg border-r border-gray-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out fixed lg:relative z-40 h-full flex flex-col">
+
+    <!-- Header -->
+    <div class="p-6 border-b border-gray-200">
+        <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 gradient-primary rounded-lg flex items-center justify-center">
+                <span class="text-white font-semibold text-sm">D</span>
+            </div>
+            <div>
+                <h1 class="font-semibold text-gray-900">Dashboard</h1>
+                <p class="text-xs text-gray-500">Espace personnel</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="flex-1 p-4 space-y-1">
+        <a href="index.html" style="text-decoration: none;">
+        <button class="sidebar-item w-full text-left flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors duration-200" data-section="home">
+            <i data-lucide="home" class="w-5 h-5 mr-3"></i>
+            <span>Accueil</span>
+        </button></a>
+        <a href="nouvelle_demande.html" style="text-decoration: none;">
+        <button class="sidebar-item active w-full text-left flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors duration-200"  data-section="new-request">
+            <i data-lucide="plus" class="w-5 h-5 mr-3"></i>
+            <span>Nouvelle demande</span>
+        </button></a>
+        <a href="demandes_en_cours.html" style="text-decoration: none;">
+        <button class="sidebar-item w-full text-left flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors duration-200" data-section="ongoing">
+            <i data-lucide="clock" class="w-5 h-5 mr-3"></i>
+            <span>Demandes en cours</span>
+        </button></a>
+        <a href="historique.html" style="text-decoration: none;">
+        <button class="sidebar-item w-full text-left flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors duration-200" data-section="history">
+            <i data-lucide="history" class="w-5 h-5 mr-3"></i>
+            <span>Historique</span>
+        </button></a>
+        <a href="profile.html" style="text-decoration: none;">
+        <button class="sidebar-item w-full text-left flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors duration-200" data-section="profile">
+            <i data-lucide="user" class="w-5 h-5 mr-3"></i>
+            <span>Profil</span>
+        </button></a>
+        <a href="abonnement.html" style="text-decoration: none;">
+        <button class="sidebar-item w-full text-left flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors duration-200" data-section="subscription">
+            <i data-lucide="credit-card" class="w-5 h-5 mr-3"></i>
+            <span>Abonnement</span>
+        </button></a>
+        <a href="login.html" style="text-decoration: none;">
+        <button class="sidebar-item w-full text-left flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors duration-200">
+            <i data-lucide="log-out" class="w-5 h-5 mr-3"></i>
+            Déconnexion
+        </button></a>
+    </div>
+
+    <!-- User section at the bottom -->
+    <div class="p-4 border-t border-gray-200 mt-auto">
+        <div class="flex items-center space-x-3 mb-3">
+            <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                <span class="text-sm font-medium text-gray-600">JD</span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium text-gray-900 truncate">user Example</p>
+                <p class="text-xs text-gray-500">user@example.com</p>
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+        <!-- Overlay for mobile -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-30 lg:hidden hidden"></div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col lg:ml-0">
+            <!-- Mobile Header -->
+            <header class="lg:hidden bg-white shadow-sm border-b border-gray-200 p-4">
+                <div class="flex items-center justify-between">
+                    <button id="mobile-menu-button" class="p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                    <h1 class="text-lg font-semibold text-gray-900">Dashboard</h1>
+                    <div class="w-8"></div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <main class="flex-1 p-6 overflow-auto">
+                <div id="content-area">
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between">
+                            <h1 class="text-2xl font-bold text-gray-900">Nouvelle demande</h1>
+                            <div id="date-time" class="text-sm text-gray-500"></div>
+
+                        </div>
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <form class="space-y-6">
+                                <div>
+                                    <label for="request-type" class="block text-sm font-medium text-gray-700 mb-2">Type de demande</label>
+                                    <select id="request-type" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-green focus:border-transparent">
+                                        <option>Sélectionnez un type</option>
+                                        <option>Support technique</option>
+                                        <option>Demande de fonctionnalité</option>
+                                        <option>Bug report</option>
+                                        <option>Autre</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label for="priority" class="block text-sm font-medium text-gray-700 mb-2">Priorité</label>
+                                    <select id="priority" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-green focus:border-transparent">
+                                        <option>Normale</option>
+                                        <option>Élevée</option>
+                                        <option>Urgente</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label for="title" class="block text-sm font-medium text-gray-700 mb-2">Titre</label>
+                                    <input type="text" id="title" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-green focus:border-transparent" placeholder="Résumé de votre demande">
+                                </div>
+                                
+                                <div>
+                                    <label for="description" class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                                    <textarea id="description" rows="6" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-green focus:border-transparent" placeholder="Décrivez votre demande en détail..."></textarea>
+                                </div>
+                                
+                                <div class="flex gap-4">
+                                    <button type="submit" class="bg-primary-green text-white px-6 py-2 rounded-md hover:bg-dark-green transition-colors duration-200">
+                                        Soumettre la demande
+                                    </button>
+                                    <button type="button" class="bg-gray-300 text-gray-700 px-6 py-2 rounded-md hover:bg-gray-400 transition-colors duration-200">
+                                        Annuler
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Flowbite JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.1/flowbite.min.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
